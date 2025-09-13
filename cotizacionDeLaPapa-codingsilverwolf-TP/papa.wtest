@@ -1,0 +1,83 @@
+import papa.*
+import calidades.*
+import impuestos.*
+import retenciones.*
+
+describe "Tests con 100 papas" {
+	method initialize(){
+		papa.cantidad(100)
+	}
+	test "Importe Total papa en situacion incial: cantidad 100 , calidad buena, impuesto simple y retencion nula"{
+		assert.equals(330, papa.importeTotal())
+	}
+
+	test "Importe Total con 100 papas, calidad premium, impuesto simple y retencion privatizadora"{
+		papa.calidad(calidadPremium)
+		papa.impuesto(impuestoSimple)
+		papa.retencion(retencionPrivatizadora)
+		assert.equals(555, papa.importeTotal())
+	}
+
+	test "Importe Total con 100 papas, calidad buena, impuesto simple y retencion estatista"{
+		papa.calidad(calidadBuena)
+		papa.impuesto(impuestoSimple)
+		papa.retencion(retencionEstatista)
+		assert.equals(630, papa.importeTotal())
+	}
+
+	test "Importe Total con 100 papas, calidad regular, impuesto con garantia y retencion nula"{
+		papa.calidad(calidadRegular)
+		papa.impuesto(impuestoConGarantia)
+		papa.retencion(retencionNula)
+		assert.equals(200, papa.importeTotal())
+	}
+}
+
+describe "Tests batata" {
+	
+	test "Importe Total batata en situacion incial: impuesto simple"{
+		assert.equals(550, batata.importeTotal())
+	}
+
+	test "Importe Total batata en situacion incial: impuesto con garantía"{
+		batata.impuesto(impuestoConGarantia)
+		assert.equals(600, batata.importeTotal())
+	}
+
+
+	test "Importe Total batata en situacion incial: impuesto compuesto"{
+		batata.impuesto(impuestoCompuesto)
+		assert.equals(575, batata.importeTotal())
+	}
+
+
+}
+
+describe "Tests zapallo" {
+	method initialize(){
+		zapallo.cantidad(100)
+	}
+	
+	test "Importe Total zapallo en situacion incial: cantidad 100,retención estatista"{
+		zapallo.retencion(retencionEstatista)
+		assert.equals(250, zapallo.importeTotal())
+	}
+
+	test "Importe Total zapallo en situacion incial: cantidad 100,retención privatizadora"{
+		zapallo.retencion(retencionPrivatizadora)
+		assert.equals(130, zapallo.importeTotal())
+	}
+
+
+	test "Importe Total zapallo en situacion incial: cantidad 100,retención demagógica"{
+		zapallo.retencion(retencionDemagogica)
+		assert.equals(150, zapallo.importeTotal())
+	}
+
+	test "Importe Total zapallo en situacion incial: cantidad 100,retención nula"{
+		zapallo.retencion(retencionNula)
+		assert.equals(100, zapallo.importeTotal())
+	}
+
+
+}
